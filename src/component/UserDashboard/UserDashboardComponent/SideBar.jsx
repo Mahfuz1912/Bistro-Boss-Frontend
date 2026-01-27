@@ -66,6 +66,12 @@ const SideBar = () => {
               </NavLink>
             </li>
 
+            <li>
+              <NavLink to="/dashboard/admin-contact" className={navStyle}>
+                <FaCalendarAlt /> Contact
+              </NavLink>
+            </li>
+
              <div className="border-t border-white my-4"></div>
 
             <li>

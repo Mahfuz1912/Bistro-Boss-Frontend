@@ -5,11 +5,13 @@ import { FiUser, FiMail, FiPhone, FiMessageSquare } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { useForm } from "react-hook-form";
 import useAuth from "../../../hooks/useAuth";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
 
-const ContactFrom = () => {
+const ContactForm = () => {
   const [captchaToken, setCaptchaToken] = useState(null);
   const [loading, setLoading] = useState(false);
-  const {user} = useAuth();
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
 
   const {
     register,
@@ -27,13 +29,19 @@ const ContactFrom = () => {
     setLoading(true);
 
     try {
-      // API call would go here
-      // await axios.post("/contact", { captchaToken, ...data });
+      // Backend request with captchaToken
+      const response = await axiosSecure.post("/contact-messages", {
+        ...data,
+        captchaToken, // send token to backend
+      });
 
-      toast.success("Message sent successfully! We'll get back to you soon.");
-      reset();
-      setCaptchaToken(null);
-    } catch {
+      if (response.data.insertedId) {
+        toast.success("Message sent successfully!");
+        reset();
+        setCaptchaToken(null);
+      }
+    } catch (error) {
+      console.error(error);
       toast.error("Failed to send message. Please try again.");
     } finally {
       setLoading(false);
@@ -51,15 +59,14 @@ const ContactFrom = () => {
             </h1>
             <div className="w-20 h-1 bg-gradient-to-r from-amber-500 to-orange-500 mx-auto rounded-full mb-4"></div>
             <p className="text-gray-600 max-w-md mx-auto">
-              Have a question about our menu, reservations, or catering
-              services? We'd love to hear from you. Drop us a message below!
+              Have a question? Drop us a message below!
             </p>
           </div>
 
-          {/* Contact Form */}
+          {/* Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {/* Name Field */}
+              {/* Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Your Name
@@ -68,8 +75,7 @@ const ContactFrom = () => {
                   <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     type="text"
-                    // placeholder="John Doe"
-                    defaultValue={user?.displayName}
+                    defaultValue={user?.displayName || ""}
                     readOnly
                     className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all ${
                       errors.name ? "border-red-400" : "border-gray-200"
@@ -84,7 +90,7 @@ const ContactFrom = () => {
                 )}
               </div>
 
-              {/* Email Field */}
+              {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Your Email
@@ -93,18 +99,12 @@ const ContactFrom = () => {
                   <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     type="email"
-                    defaultValue={user?.email}
+                    defaultValue={user?.email || ""}
                     readOnly
                     className={`w-full pl-11 pr-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all ${
                       errors.email ? "border-red-400" : "border-gray-200"
                     }`}
-                    {...register("email", {
-                      required: "Email is required",
-                      pattern: {
-                        value: /^\S+@\S+$/i,
-                        message: "Invalid email address",
-                      },
-                    })}
+                    {...register("email", { required: "Email is required" })}
                   />
                 </div>
                 {errors.email && (
@@ -115,7 +115,7 @@ const ContactFrom = () => {
               </div>
             </div>
 
-            {/* Phone Field */}
+            {/* Phone */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Your Phone
@@ -138,7 +138,7 @@ const ContactFrom = () => {
               )}
             </div>
 
-            {/* Message Field */}
+            {/* Message */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Your Message
@@ -152,7 +152,7 @@ const ContactFrom = () => {
                     errors.message ? "border-red-400" : "border-gray-200"
                   }`}
                   {...register("message", { required: "Message is required" })}
-                ></textarea>
+                />
               </div>
               {errors.message && (
                 <p className="text-red-500 text-xs mt-1">
@@ -174,8 +174,12 @@ const ContactFrom = () => {
             <div className="flex justify-center pt-2">
               <button
                 type="submit"
-                disabled={loading}
-                className="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-xl font-semibold hover:from-amber-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
+                disabled={!captchaToken || loading}
+                className={`px-8 py-3.5 ${
+                  captchaToken
+                    ? "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600"
+                    : "bg-gray-400 cursor-not-allowed"
+                } text-white rounded-xl font-semibold flex items-center gap-2 transition-all duration-300 shadow-lg`}
               >
                 {loading ? (
                   <>
@@ -197,4 +201,4 @@ const ContactFrom = () => {
   );
 };
 
-export default ContactFrom;
+export default ContactForm;

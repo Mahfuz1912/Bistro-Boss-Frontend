@@ -19,7 +19,9 @@ const OfferedFoodCard = ({ item }) => {
         name,
         image,
         price,
+        basePrice: price,
         email: user.email,
+        quantity: 1,
       };
       axiosSecure.post("/carts", cartItem).then((response) => {
         if (response.data.insertedId) {

@@ -39,6 +39,33 @@ const TotalOrderTable = () => {
       }
     });
   };
+
+  const handleUpdateQuantity = (item, action) => {
+    const currentQuantity = item.quantity || 1;
+    const basePrice = item.basePrice || item.price / currentQuantity;
+    let newQuantity;
+
+    if (action === "increase") {
+      newQuantity = currentQuantity + 1;
+    } else if (action === "decrease") {
+      if (currentQuantity <= 1) return;
+      newQuantity = currentQuantity - 1;
+    }
+
+    axioosSecure
+      .patch(`/carts/${item._id}`, {
+        quantity: newQuantity,
+        basePrice: basePrice,
+      })
+      .then((res) => {
+        if (res.data.modifiedCount > 0) {
+          refetch();
+        }
+      })
+      .catch(() => {
+        Swal.fire("Error", "Failed to update quantity", "error");
+      });
+  };
   const totalPrice = cartsItem.reduce((sum, item) => sum + item.price, 0);
 
   return (
@@ -72,6 +99,7 @@ const TotalOrderTable = () => {
                 <th>#</th>
                 <th>Item Image</th>
                 <th>Item Name</th>
+                <th>Base Price</th>
                 <th>Price</th>
                 <th>Quantity</th>
                 <th>Action</th>
@@ -91,11 +119,30 @@ const TotalOrderTable = () => {
                     </div>
                   </td>
                   <td>{item.name}</td>
-                  <td>${item.price}</td>
                   <td>
-                    <button className="btn">+</button>
-                    <span>0</span>
-                    <button className="btn">-</button>
+                    $
+                    {(
+                      item.basePrice || item.price / (item.quantity || 1)
+                    ).toFixed(2)}
+                  </td>
+                  <td>${item.price.toFixed(2)}</td>
+                  <td>
+                    <button
+                      onClick={() => handleUpdateQuantity(item, "decrease")}
+                      disabled={(item.quantity || 1) <= 1}
+                      className="btn btn-sm bg-[#D1A054] text-white disabled:opacity-50"
+                    >
+                      -
+                    </button>
+                    <span className="mx-2 font-semibold">
+                      {item.quantity || 1}
+                    </span>
+                    <button
+                      onClick={() => handleUpdateQuantity(item, "increase")}
+                      className="btn btn-sm bg-[#D1A054] text-white"
+                    >
+                      +
+                    </button>
                   </td>
                   <td>
                     <button

@@ -90,6 +90,7 @@ const CheckOutFrom = () => {
           status: "pending",
           cartIds: cartsItem.map((item) => item._id),
           menuItemId: cartsItem.map((item) => item.menuItemId),
+          quantity: cartsItem.map((item) => item.quantity),
         };
 
         const result = await axiosSecure.post("/payments", paymentInfo);

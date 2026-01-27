@@ -118,6 +118,11 @@ const UpdateItem = () => {
                     <option value="salad">Salad</option>
                     <option value="dessert">Dessert</option>
                     <option value="drinks">Drinks</option>
+                    <option value="breakfast">Breakfast</option>
+                    <option value="pasta">Pasta</option>
+                    <option value="main">Main</option>
+                    <option value="appetizer">Appetizer</option>
+                    <option value="sandwich">Sandwich</option>
                   </select>
                 </div>
                 <div>

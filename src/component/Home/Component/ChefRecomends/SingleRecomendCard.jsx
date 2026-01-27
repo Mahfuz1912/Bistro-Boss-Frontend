@@ -4,7 +4,6 @@ import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import useCartItem from "../../../../hooks/useCartItem";
 import { toast } from "react-toastify";
 
-
 const SingleRecomendCard = ({ item }) => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
@@ -20,7 +19,9 @@ const SingleRecomendCard = ({ item }) => {
         name,
         image,
         price,
+        basePrice: price,
         email: user.email,
+        quantity: 1,
       };
       axiosSecure.post("/carts", cartItem).then((response) => {
         if (response.data.insertedId) {
@@ -35,7 +36,7 @@ const SingleRecomendCard = ({ item }) => {
   };
   return (
     <div>
-      <div className="card bg-base-100 w-[320px] h-[450px] shadow-sm rounded-none flex flex-col">
+      <div className="card bg-base-100 w-[320px] shadow-sm rounded-none flex flex-col">
         <figure className="h-[200px] overflow-hidden">
           <img src={image} alt={name} className="w-full h-full object-cover" />
         </figure>

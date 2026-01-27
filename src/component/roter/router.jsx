@@ -26,6 +26,7 @@ import Payment from "../UserDashboard/Payment/Payment";
 import SinglePaymentDetails from "../UserDashboard/PaymentHistory/SinglePaymentDetails";
 import ManageOrder from "../AdminDashboard/ManageBooking/ManageOrder";
 import OfferedFood from "../OfferedFood/OfferedFood";
+import ContactInfo from "../AdminDashboard/ContuctInfo/ContuctInfo";
 export const router = createBrowserRouter([
   {
     path: "/",
@@ -169,6 +170,14 @@ export const router = createBrowserRouter([
         element: (
           <AdminRoute>
             <AdminHome />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "admin-contact",
+        element: (
+          <AdminRoute>
+            <ContactInfo />
           </AdminRoute>
         ),
       },
