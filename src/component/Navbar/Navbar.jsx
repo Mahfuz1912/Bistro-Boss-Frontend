@@ -12,9 +12,9 @@ const Navbar = () => {
 
   const navLinks = [
     { path: "/", label: "Home" },
-    { path: "/contact", label: "Contact Us" },
     { path: "/our-menu", label: "Our Menu" },
     { path: "/our-shop", label: "Our Shop" },
+    { path: "/contact", label: "Contact Us" },
   ];
   // { path: "/dashboard", label: "Dashboard" },
   const linkStyle = ({ isActive }) =>
