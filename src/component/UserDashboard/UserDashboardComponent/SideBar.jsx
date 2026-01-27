@@ -108,11 +108,11 @@ const SideBar = () => {
                 <TbMessageStar /> Add Review
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink to="/dashboard/my-booking" className={navStyle}>
                 <BsCalendar2DateFill /> My Booking
               </NavLink>
-            </li>
+            </li> */}
           </>
         )}
 
