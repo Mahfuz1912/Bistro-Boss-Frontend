@@ -1,6 +1,6 @@
-# 🔐 React Authentication Template
+# 🍽️ Bistro Boss Restaurant
 
-A modern, production-ready authentication template built with React, Firebase, Vite, and Tailwind CSS. Perfect for quickly bootstrapping your next project with secure user authentication.
+A modern, full-featured restaurant management web application built with React, Firebase, Vite, and Tailwind CSS. Complete with user authentication, online ordering, reservations, and admin dashboard.
 
 ![React](https://img.shields.io/badge/React-19-blue?logo=react)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth-orange?logo=firebase)
@@ -9,39 +9,43 @@ A modern, production-ready authentication template built with React, Firebase, V
 
 ## ✨ Features
 
-- **🔒 Complete Authentication Flow**
+### 🔒 Authentication
 
-  - Email/Password registration and login
-  - Google OAuth integration
-  - GitHub OAuth integration (ready to enable)
-  - Password reset via email
-  - Secure session management
+- Email/Password registration and login
+- Google OAuth integration
+- Password reset via email
+- Protected routes for users and admins
 
-- **👤 User Management**
+### 🍕 Menu & Ordering
 
-  - Profile page with editable details
-  - Avatar support (URL-based)
-  - Account status display
+- Browse menu categories (Pizza, Salads, Soups, Desserts, Drinks)
+- Add items to cart with quantity management
+- Secure checkout with Stripe payments
+- Order history tracking
 
-- **🛡️ Protected Routes**
+### 👤 User Dashboard
 
-  - Private route wrapper component
-  - Automatic redirect to login
-  - Return to original page after login
+- Profile management with image upload (ImgBB)
+- View and manage cart items
+- Make reservations
+- Payment history
+- Add reviews
 
-- **🎨 Modern UI/UX**
+### 🛠️ Admin Dashboard
 
-  - Responsive design (mobile-first)
-  - Tailwind CSS + DaisyUI components
-  - Loading states and spinners
-  - Toast notifications
-  - Beautiful gradient backgrounds
+- Admin home with analytics charts
+- Add/Edit/Delete menu items
+- Manage all orders
+- View all users
+- Contact messages management
 
-- **📁 Clean Architecture**
-  - Modular component structure
-  - Custom `useAuth` hook
-  - Centralized auth context
-  - Environment-based configuration
+### 🎨 Modern UI/UX
+
+- Fully responsive design (mobile-first)
+- Tailwind CSS + DaisyUI components
+- Image carousels and sliders
+- Toast notifications
+- Loading states
 
 ## 🚀 Quick Start
 
@@ -50,6 +54,7 @@ A modern, production-ready authentication template built with React, Firebase, V
 - Node.js 18+
 - npm or yarn
 - Firebase account
+- ImgBB API key (for image uploads)
 
 ### Installation
 
@@ -57,7 +62,7 @@ A modern, production-ready authentication template built with React, Firebase, V
 
    ```bash
    git clone <your-repo-url>
-   cd DemoAuthenticationProjectTemplete
+   cd Client
    ```
 
 2. **Install dependencies**
@@ -66,23 +71,24 @@ A modern, production-ready authentication template built with React, Firebase, V
    npm install
    ```
 
-3. **Configure Firebase**
+3. **Configure environment variables**
 
-   Copy the example environment file:
-
-   ```bash
-   cp .env.example .env.local
-   ```
-
-   Then edit `.env.local` with your Firebase credentials:
+   Create a `.env.local` file in the root directory:
 
    ```env
-   VITE_API_KEY=your_api_key
+   # Firebase Configuration
+   VITE_API_KEY=your_firebase_api_key
    VITE_AUTH_DOMAIN=your_project_id.firebaseapp.com
    VITE_PROJECT_ID=your_project_id
    VITE_STORAGE_BUCKET=your_project_id.appspot.com
    VITE_MESSAGING_SENDER_ID=your_sender_id
    VITE_APP_ID=your_app_id
+
+   # Backend Server URL
+   VITE_SERVER_URL=your_backend_server_url
+
+   # ImgBB API Key (for image uploads)
+   VITE_IMAGE_UPLOAD_API_KEY=your_imgbb_api_key
    ```
 
 4. **Start the development server**
@@ -108,65 +114,50 @@ A modern, production-ready authentication template built with React, Firebase, V
 
 ```
 src/
+├── assets/                 # Images and static assets
 ├── component/
+│   ├── AdminDashboard/     # Admin panel components
+│   │   ├── AddItem/        # Add menu items
+│   │   ├── Admin/          # Admin home with charts
+│   │   ├── AllUser/        # User management
+│   │   ├── ManageBooking/  # Order management
+│   │   └── ManageItem/     # Menu item management
 │   ├── AuthProvider/       # Auth context and provider
 │   ├── Contact/            # Contact page
 │   ├── ErrorPage/          # 404 error page
 │   ├── fireBase/           # Firebase configuration
 │   ├── footer/             # Footer component
-│   ├── Home/               # Landing page with hero
-│   ├── Loading/            # Reusable loading spinner
-│   ├── Login/              # Login page with forgot password
-│   ├── MainLayout/         # Main layout wrapper
+│   ├── Home/               # Landing page components
+│   │   └── Component/      # Banner, Menu, Testimonials, etc.
+│   ├── Loading/            # Loading spinner
+│   ├── Login/              # Login page
+│   ├── MainLayout/         # Layout wrappers
+│   ├── Menu/               # Menu page with categories
 │   ├── Navbar/             # Navigation component
-│   ├── privateRoute/       # Protected route wrapper
-│   ├── Profile/            # User profile page
+│   ├── OurShop/            # Shop page
+│   ├── privateRoute/       # Route protection
+│   ├── Profile/            # User profile
 │   ├── Register/           # Registration page
-│   └── roter/              # React Router configuration
+│   ├── roter/              # React Router config
+│   ├── Shared/             # Reusable components
+│   └── UserDashboard/      # User dashboard components
+│       ├── AddReview/      # Add reviews
+│       ├── MyBooking/      # User bookings
+│       ├── MyCart/         # Shopping cart
+│       ├── Payment/        # Checkout & payments
+│       ├── PaymentHistory/ # Payment records
+│       ├── Reservation/    # Make reservations
+│       └── UserHome/       # User dashboard home
 ├── hooks/
-│   └── useAuth.js          # Custom auth hook
+│   ├── useAdmin.jsx        # Admin check hook
+│   ├── useAuth.js          # Authentication hook
+│   ├── useAxiosPublic.jsx  # Public API requests
+│   ├── useAxiosSecure.jsx  # Authenticated API requests
+│   ├── useCartItem.jsx     # Cart management
+│   ├── useMenuData.jsx     # Menu data fetching
+│   └── useUsersData.jsx    # Users data hook
 ├── index.css               # Tailwind imports
 └── main.jsx                # App entry point
-```
-
-## 🎯 Usage
-
-### Using the Auth Hook
-
-```jsx
-import { useAuth } from "./hooks/useAuth";
-
-function MyComponent() {
-  const {
-    user,
-    loading,
-    handleLogin,
-    handleLogout,
-    handleRegister,
-    handleLoginWithGoogle,
-    handlePasswordReset,
-  } = useAuth();
-
-  if (loading) return <Loading />;
-
-  return user ? <Dashboard /> : <Login />;
-}
-```
-
-### Protecting Routes
-
-```jsx
-import PrivateRoute from "./component/privateRoute/PrivateRoute";
-
-// In your router config
-{
-  path: "dashboard",
-  element: (
-    <PrivateRoute>
-      <Dashboard />
-    </PrivateRoute>
-  ),
-}
 ```
 
 ## 📜 Available Scripts
@@ -178,28 +169,26 @@ import PrivateRoute from "./component/privateRoute/PrivateRoute";
 | `npm run preview` | Preview production build |
 | `npm run lint`    | Run ESLint               |
 
-## 🛠️ Customization
+## � Deployment
 
-### Changing the Theme
+This project is configured for Firebase Hosting:
 
-Edit `src/index.css` to customize DaisyUI theme:
-
-```css
-@import "tailwindcss";
-@plugin "daisyui" {
-  themes: light --default, dark --prefersDark;
-}
+```bash
+npm run build
+firebase deploy
 ```
 
-### Adding New Protected Pages
+## 🛠️ Tech Stack
 
-1. Create your component in `src/component/`
-2. Add the route in `src/component/roter/router.jsx`
-3. Wrap with `<PrivateRoute>` if authentication required
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+- **Frontend:** React 19, React Router DOM
+- **Styling:** Tailwind CSS 4.0, DaisyUI
+- **Authentication:** Firebase Auth
+- **State Management:** React Context API, TanStack Query
+- **HTTP Client:** Axios
+- **Payments:** Stripe
+- **Image Hosting:** ImgBB
+- **Build Tool:** Vite
+- **Hosting:** Firebase Hosting
 
 ## 📄 License
 
@@ -207,4 +196,4 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-Made with ❤️ using React, Firebase, and Tailwind CSS
+Made with ❤️ for Bistro Boss Restaurant
