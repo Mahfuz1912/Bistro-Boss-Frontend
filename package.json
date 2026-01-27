@@ -1,0 +1,53 @@
+{
+  "name": "bistroboss-restaurant-client",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@recharts/devtools": "^0.0.7",
+    "@smastrom/react-rating": "^1.5.0",
+    "@stripe/react-stripe-js": "^5.4.1",
+    "@stripe/stripe-js": "^8.6.3",
+    "@tanstack/react-query": "^5.90.18",
+    "axios": "^1.13.2",
+    "chart.js": "^4.5.1",
+    "firebase": "^12.6.0",
+    "jsonwebtoken": "^9.0.3",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^18.3.1",
+    "react-google-recaptcha": "^3.1.0",
+    "react-helmet-async": "^2.0.5",
+    "react-hook-form": "^7.71.1",
+    "react-is": "^19.2.3",
+    "react-responsive-carousel": "^3.2.23",
+    "react-simple-captcha": "^9.3.1",
+    "react-tabs": "^6.1.0",
+    "recharts": "^3.6.0",
+    "sweetalert2": "^11.26.17",
+    "swiper": "^12.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "daisyui": "^5.5.8",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.10.1",
+    "react-toastify": "^11.0.5",
+    "tailwindcss": "^4.1.17",
+    "vite": "^7.2.4"
+  }
+}
