@@ -30,7 +30,7 @@ const ChefRecomend = () => {
         <div className="flex justify-center">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="px-8 py-3 bg-linear-to-r text-amber-600 font-semibold rounded-full hover:bg-black transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2 border-b-4 border-amber-700 hover:border-amber-800"
+            className="px-8 py-3 text-amber-600 font-semibold rounded-full hover:bg-black transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 flex items-center gap-2 border-b-4 border-amber-700 hover:border-amber-800"
           >
             {showAll ? (
               <>
