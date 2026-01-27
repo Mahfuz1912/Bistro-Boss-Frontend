@@ -13,8 +13,8 @@ createRoot(document.getElementById("root")).render(
     <HelmetProvider>
       <AuthProvider>
         <RouterProvider router={router} />
-        <ToastContainer />
+        <ToastContainer position="top-center" />
       </AuthProvider>
     </HelmetProvider>
-  </QueryClientProvider>
+  </QueryClientProvider>,
 );

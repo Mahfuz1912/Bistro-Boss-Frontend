@@ -6,11 +6,11 @@ const DashboardLayout = () => {
   return (
     <div>
       <div>
-        <div className="max-w-[1380px] mx-auto flex min-h-screen">
-          <div className="w-1/4 p-4 border-2  bg-[#D1A054] sidebar">
+        <div className="max-w-[1380px] mx-auto flex flex-col md:flex-row min-h-screen">
+          <div className="w-full md:w-1/4 p-4 border-2  bg-[#D1A054] sidebar ">
             <SideBar />
           </div>
-          <div className="w-3/4 p-4 border-2  bg-[#f5ecec]">
+          <div className="w-full md:w-3/4 p-4 border-2  bg-[#f5ecec]">
             <Outlet />
           </div>
         </div>

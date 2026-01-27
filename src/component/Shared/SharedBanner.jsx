@@ -10,7 +10,7 @@ const SharedBanner = ({ title, subtitle ,bgImg}) => {
         }}
       >
         <div className="hero-content text-center bg-black/60 text-white">
-          <div className="py-20 px-96 font-main">
+          <div className="py-20 lg:px-96 md:px-6 px-4 font-main">
             <h1 className="mb-5 text-5xl font-bold">{title}</h1>
             <p className="mb-5 text-lg">{subtitle}</p>
           </div>

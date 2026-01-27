@@ -73,43 +73,47 @@ const TotalOrderTable = () => {
       <Helmet>
         <title>Cart | User - Bistro Boss</title>
       </Helmet>
-      <div className="font-main flex justify-between items-center text-center">
-        <h2 className="text-3xl font-bold">Total Order: {cartsItem.length}</h2>
-        <h2 className="text-3xl font-bold">Price:${totalPrice.toFixed(2)}</h2>
+      <div className="font-main flex flex-col sm:flex-row justify-between items-center text-center gap-4">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
+          Total Order: {cartsItem.length}
+        </h2>
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
+          Price: ${totalPrice.toFixed(2)}
+        </h2>
         {cartsItem.length > 0 ? (
           <Link to="/dashboard/payment">
-            <button className="btn btn-ghost bg-[#D1A054] font-bold text-white text-xl">
+            <button className="btn btn-ghost bg-[#D1A054] font-bold text-white text-lg md:text-xl">
               Pay
             </button>
           </Link>
         ) : (
           <button
             disabled
-            className="btn btn-ghost bg-[#D1A054] font-bold text-white text-xl opacity-50 cursor-not-allowed"
+            className="btn btn-ghost bg-[#D1A054] font-bold text-white text-lg md:text-xl opacity-50 cursor-not-allowed"
           >
             Pay
           </button>
         )}
       </div>
-      <div>
-        <div className="max-h-[400px] overflow-y-auto mt-4 rounded border border-gray-200">
+      <div className="overflow-x-auto">
+        <div className="max-h-[500px] overflow-y-auto mt-4 rounded border border-gray-200">
           <table className="table table-zebra w-full">
             <thead className="bg-[#D1A054] text-white sticky top-0 z-10">
               <tr>
-                <th>#</th>
-                <th>Item Image</th>
-                <th>Item Name</th>
-                <th>Base Price</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Action</th>
+                <th className="p-2 sm:p-3">#</th>
+                <th className="p-2 sm:p-3">Item Image</th>
+                <th className="p-2 sm:p-3">Item Name</th>
+                <th className="p-2 sm:p-3">Base Price</th>
+                <th className="p-2 sm:p-3">Price</th>
+                <th className="p-2 sm:p-3">Quantity</th>
+                <th className="p-2 sm:p-3">Action</th>
               </tr>
             </thead>
             <tbody>
               {cartsItem.map((item, index) => (
                 <tr key={item._id}>
-                  <th>{index + 1}</th>
-                  <td>
+                  <th className="p-2 sm:p-3">{index + 1}</th>
+                  <td className="p-2 sm:p-3">
                     <div className="mask mask-squircle h-10 w-10">
                       <img
                         src={item.image}
@@ -118,38 +122,40 @@ const TotalOrderTable = () => {
                       />
                     </div>
                   </td>
-                  <td>{item.name}</td>
-                  <td>
+                  <td className="p-2 sm:p-3">{item.name}</td>
+                  <td className="p-2 sm:p-3">
                     $
                     {(
                       item.basePrice || item.price / (item.quantity || 1)
                     ).toFixed(2)}
                   </td>
-                  <td>${item.price.toFixed(2)}</td>
-                  <td>
-                    <button
-                      onClick={() => handleUpdateQuantity(item, "decrease")}
-                      disabled={(item.quantity || 1) <= 1}
-                      className="btn btn-sm bg-[#D1A054] text-white disabled:opacity-50"
-                    >
-                      -
-                    </button>
-                    <span className="mx-2 font-semibold">
-                      {item.quantity || 1}
-                    </span>
-                    <button
-                      onClick={() => handleUpdateQuantity(item, "increase")}
-                      className="btn btn-sm bg-[#D1A054] text-white"
-                    >
-                      +
-                    </button>
+                  <td className="p-2 sm:p-3">${item.price.toFixed(2)}</td>
+                  <td className="p-2 sm:p-3">
+                    <div className="flex items-center">
+                      <button
+                        onClick={() => handleUpdateQuantity(item, "decrease")}
+                        disabled={(item.quantity || 1) <= 1}
+                        className="btn btn-xs sm:btn-sm bg-[#D1A054] text-white disabled:opacity-50"
+                      >
+                        -
+                      </button>
+                      <span className="mx-2 font-semibold">
+                        {item.quantity || 1}
+                      </span>
+                      <button
+                        onClick={() => handleUpdateQuantity(item, "increase")}
+                        className="btn btn-xs sm:btn-sm bg-[#D1A054] text-white"
+                      >
+                        +
+                      </button>
+                    </div>
                   </td>
-                  <td>
+                  <td className="p-2 sm:p-3">
                     <button
                       onClick={() => handelDeleteItem(item)}
                       className="btn btn-ghost bg-red-600 text-white"
                     >
-                      <RiDeleteBin6Line size={24} />
+                      <RiDeleteBin6Line />
                     </button>
                   </td>
                 </tr>

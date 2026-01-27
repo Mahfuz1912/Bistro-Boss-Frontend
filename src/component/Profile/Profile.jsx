@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import { toast } from "react-toastify";
 import Loading from "../Loading/Loading";
 import { Helmet } from "react-helmet-async";
+import useAxiosPublic from "../../hooks/useAxiosPublic";
 import {
+  FiCamera,
   FiEdit3,
   FiLogOut,
   FiSave,
@@ -17,17 +19,86 @@ import {
 
 const Profile = () => {
   const { user, handleLogout, updateUserProfile, loading } = useAuth();
+  const axiosPublic = useAxiosPublic();
 
   const [isEditing, setIsEditing] = useState(false);
   const [nameInput, setNameInput] = useState(user?.displayName || "");
   const [photoInput, setPhotoInput] = useState(user?.photoURL || "");
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(user?.photoURL || "");
   const [saving, setSaving] = useState(false);
+  const fileInputRef = useRef(null);
 
   // Keep local inputs in sync when the user object becomes available/changes
   useEffect(() => {
     setNameInput(user?.displayName || "");
     setPhotoInput(user?.photoURL || "");
+    setImagePreview(user?.photoURL || "");
   }, [user]);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setNameInput(user?.displayName || "");
+    setPhotoInput(user?.photoURL || "");
+    setImageFile(null);
+    setImagePreview(user?.photoURL || "");
+  };
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+
+    let finalPhotoUrl = photoInput;
+
+    // If a new image file is selected, upload it
+    if (imageFile) {
+      const imageFormData = new FormData();
+      imageFormData.append("image", imageFile);
+
+      try {
+        const res = await axiosPublic.post(
+          `https://api.imgbb.com/1/upload?key=${
+            import.meta.env.VITE_IMAGE_UPLOAD_API_KEY
+          }`,
+          imageFormData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          },
+        );
+        if (res.data.success) {
+          finalPhotoUrl = res.data.data.display_url;
+        } else {
+          throw new Error("Image upload to ImgBB failed");
+        }
+      } catch (err) {
+        toast.error("Image upload failed. Please try again.");
+        setSaving(false);
+        return;
+      }
+    }
+
+    // Update profile with new name and/or new photo URL
+    try {
+      await updateUserProfile(nameInput, finalPhotoUrl);
+      toast.success("Profile updated successfully!");
+      setIsEditing(false);
+      setImageFile(null); // Clear the file after successful upload
+    } catch (err) {
+      toast.error(err.message || "Profile update failed");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   if (loading) return <Loading text="Loading profile..." />;
   if (!user) return <Navigate to="/" replace />;
@@ -66,9 +137,9 @@ const Profile = () => {
               <div className="relative group">
                 <div className="absolute -inset-1 bg-linear-to-r from-amber-400 to-orange-400 rounded-full blur opacity-50 group-hover:opacity-80 transition duration-300"></div>
                 <div className="relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-amber-50 flex items-center justify-center">
-                  {photoInput ? (
+                  {imagePreview ? (
                     <img
-                      src={photoInput}
+                      src={imagePreview}
                       alt="User Avatar"
                       className="w-full h-full object-cover"
                     />
@@ -76,8 +147,19 @@ const Profile = () => {
                     <FiUser className="text-5xl text-amber-300" />
                   )}
                 </div>
+                {isEditing && (
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="absolute bottom-0 right-0 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:bg-gray-100 transition-all duration-300 transform hover:scale-110"
+                  >
+                    <FiCamera className="text-gray-600" />
+                  </button>
+                )}
                 {/* Online Status Indicator */}
-                <div className="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 rounded-full border-3 border-white shadow-lg"></div>
+                {!isEditing && (
+                  <div className="absolute bottom-2 right-2 w-5 h-5 bg-emerald-500 rounded-full border-3 border-white shadow-lg"></div>
+                )}
               </div>
             </div>
 
@@ -157,22 +239,7 @@ const Profile = () => {
                   </button>
                 </div>
               ) : (
-                <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    setSaving(true);
-                    try {
-                      await updateUserProfile(nameInput, photoInput);
-                      toast.success("Profile updated successfully!");
-                      setIsEditing(false);
-                    } catch (err) {
-                      toast.error(err.message || "Update failed");
-                    } finally {
-                      setSaving(false);
-                    }
-                  }}
-                  className="space-y-4"
-                >
+                <form onSubmit={handleFormSubmit} className="space-y-4">
                   <div>
                     <label className="text-xs font-semibold text-gray-600 mb-1.5 block">
                       Display Name
@@ -188,15 +255,23 @@ const Profile = () => {
                   </div>
                   <div>
                     <label className="text-xs font-semibold text-gray-600 mb-1.5 block">
-                      Photo URL
+                      Profile Photo
                     </label>
                     <input
-                      type="url"
-                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white transition-all duration-200"
-                      value={photoInput}
-                      onChange={(e) => setPhotoInput(e.target.value)}
-                      placeholder="https://example.com/photo.jpg"
+                      type="file"
+                      ref={fileInputRef}
+                      className="hidden"
+                      onChange={handleImageChange}
+                      accept="image/png, image/jpeg, image/gif"
                     />
+                    <div
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full px-4 py-3 rounded-xl bg-gray-50 border-2 border-dashed border-gray-300 text-gray-500 placeholder-gray-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 focus:bg-white transition-all duration-200 cursor-pointer hover:border-amber-400 hover:text-amber-600"
+                    >
+                      {imageFile
+                        ? `Selected: ${imageFile.name}`
+                        : "Click to choose a new photo"}
+                    </div>
                   </div>
                   <div className="flex gap-3 pt-2">
                     <button
@@ -209,11 +284,7 @@ const Profile = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setIsEditing(false);
-                        setNameInput(user?.displayName || "");
-                        setPhotoInput(user?.photoURL || "");
-                      }}
+                      onClick={handleCancelEdit}
                       className="px-6 py-3.5 rounded-xl bg-gray-100 text-gray-600 font-semibold border border-gray-200 hover:bg-gray-200 transition-all duration-300"
                     >
                       <FiX className="w-5 h-5" />

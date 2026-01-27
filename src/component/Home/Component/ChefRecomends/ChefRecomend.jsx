@@ -16,10 +16,10 @@ const ChefRecomend = () => {
     : chefRecomendItems.slice(0, 3);
 
   return (
-    <div>
+    <div className="py-20 px-10 sm:px-4 md:px-6 lg:px-8">
       <SectionIntro subtitle={"Should Try"} title={"CHEF RECOMMENDS"} />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-10">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-10 ">
         {displayedItems.map((item) => (
           <SingleRecomendCard key={item._id} item={item} />
         ))}

@@ -26,7 +26,7 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50 transition-all duration-300">
       {/* background layer */}
       <div className="bg-[rgba(21,21,21,0.5)] backdrop-blur-[6px] shadow-lg shadow-black/20">
-        <div className="navbar max-w-7xl mx-auto text-white px-4 lg:px-8">
+        <div className="navbar max-w-7xl mx-auto text-white px-2 sm:px-4 md:px-6 lg:px-8">
           {/* ================= Left ================= */}
           <div className="navbar-start">
             {/* Mobile menu */}
@@ -59,18 +59,26 @@ const Navbar = () => {
                     </NavLink>
                   </li>
                 ))}
-                {user && (
-                  <li>
-                    <NavLink to="/profile" className={linkStyle}>
-                      Profile
-                    </NavLink>
-                  </li>
-                )}
+                {user ? (
+                  isAdmin ? (
+                    <li>
+                      <NavLink to="/dashboard/admin-home" className={linkStyle}>
+                        Dashboard
+                      </NavLink>
+                    </li>
+                  ) : (
+                    <li>
+                      <NavLink to="/dashboard/user-home" className={linkStyle}>
+                        Dashboard
+                      </NavLink>
+                    </li>
+                  )
+                ) : null}
               </ul>
             </div>
 
             {/* Logo */}
-            <Link to="/" className="leading-tight">
+            <Link to="/" className="leading-tight hidden sm:block">
               <span className="font-extrabold text-3xl font-main drop-shadow-lg">
                 Bistro Boss
               </span>
@@ -116,15 +124,17 @@ const Navbar = () => {
 
             ) : null} */}
 
-            <Link
-              to="/dashboard/my-cart"
-              className="btn btn-ghost btn-circle w-10 h-10 mr-4"
-            >
-              <IoCartSharp className="text-7xl" />
-              <div className="badge badge-sm font-extrabold text-black badge-error bg-red-500 absolute top-0 mt-12 -mr-8">
-                {cartItems.length}
-              </div>
-            </Link>
+            {!isAdmin && (
+              <Link
+                to="/dashboard/my-cart"
+                className="btn btn-ghost btn-circle w-10 h-10 mr-4"
+              >
+                <IoCartSharp className="text-7xl" />
+                <div className="badge badge-sm font-extrabold text-black badge-error bg-red-500 absolute rounded-full top-0 mt-12 -mr-8">
+                  {cartItems.length}
+                </div>
+              </Link>
+            )}
             {user ? (
               <div className="dropdown dropdown-end">
                 <label
@@ -172,10 +182,16 @@ const Navbar = () => {
               </div>
             ) : (
               <>
-                <Link to="/login" className="btn btn-ghost btn-sm text-white">
+                <Link
+                  to="/login"
+                  className="btn btn-ghost btn-sm hover:text-black text-white"
+                >
                   Sign In
                 </Link>
-                <Link to="/register" className="btn btn-primary btn-sm">
+                <Link
+                  to="/register"
+                  className="btn btn-primary btn-sm hidden sm:block p-2"
+                >
                   Get Started
                 </Link>
               </>

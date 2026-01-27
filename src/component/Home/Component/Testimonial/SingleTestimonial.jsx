@@ -40,10 +40,10 @@ const SingleTestimonial = ({ testimonials }) => {
                 src={cotetion}
                 alt="Quotation Mark"
               />
-              <p className="mb-4 text-xl w-3/5 mx-auto">
+              <p className="mb-4 text-base sm:text-lg md:text-xl w-full sm:w-4/5 md:w-3/5 mx-auto">
                 "{testimonial?.details}"
               </p>
-              <h3 className="text-3xl font-main font-medium uppercase text-[#CD9003]">
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-main font-medium uppercase text-[#CD9003]">
                 {testimonial?.name}
               </h3>
             </div>

@@ -5,6 +5,7 @@ import { RiOrderPlayFill } from "react-icons/ri";
 import useAuth from "../../../hooks/useAuth";
 import useAxiosSecure from "../../../hooks/useAxiosSecure";
 import { useMenuData } from "../../../hooks/useMenuData";
+import { Link } from "react-router-dom";
 
 const UserHome = () => {
   const { user } = useAuth();
@@ -92,7 +93,6 @@ const UserHome = () => {
 
       {/* Profile & Activity */}
       <div className="mt-12 flex flex-col md:flex-row gap-6">
-        {/* Profile Card */}
         <div className="flex flex-col items-center bg-white shadow-lg rounded-xl p-8 w-full md:w-1/2">
           <img
             className="w-40 h-40 rounded-full ring-4 ring-amber-500 mb-4 object-cover"
@@ -102,6 +102,12 @@ const UserHome = () => {
           <h1 className="text-3xl font-bold text-gray-800 text-center">
             {user?.displayName}
           </h1>
+          <Link
+            to="/profile"
+            className="text-yellow-500 font-bold hover:underline hover:text-black"
+          >
+            View Profile
+          </Link>
         </div>
 
         {/* Activity Card */}
