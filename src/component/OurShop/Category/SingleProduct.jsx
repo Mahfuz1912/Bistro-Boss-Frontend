@@ -30,15 +30,26 @@ const SingleProduct = ({ item }) => {
         email: user.email,
         quantity: 1,
       };
-      axiosSecure.post("/carts", cartItem).then((response) => {
-        if (response.data.insertedId) {
-          toast.success("Item added to cart successfully!");
-          refetch();
-        }
-      });
+      axiosSecure
+        .post("/carts", cartItem)
+        .then((response) => {
+          if (response.data.insertedId) {
+            // সফলভাবে add হলে
+            toast.success("Item added to cart successfully!");
+            refetch(); // cart-এর ডেটা আবার লোড করার জন্য
+          } else {
+            // যদি insertedId null হয় (অর্থাৎ item আগে থেকেই থাকে)
+            toast.info("Item is already in the cart.");
+          }
+        })
+        .catch((error) => {
+          // কোনো error হলে
+          console.error("Error adding item to cart:", error);
+          toast.error("Failed to add item to cart.");
+        });
     } else {
-      navigate("/login", { state: { from: location.pathname } });
-      toast.info("Please log in to add items to the cart.");
+      toast.warning("Please log in to add items to your cart.");
+      navigate("/login", { state: { from: location } });
     }
   };
   return (
