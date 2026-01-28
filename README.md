@@ -110,6 +110,14 @@ A modern, full-featured restaurant management web application built with React, 
 4. Go to **Project Settings > General > Your apps**
 5. Register a web app and copy the configuration values
 
+## 🔐 Demo Credentials
+
+| Role  | Email           | Password |
+| ----- | --------------- | -------- |
+| Admin | admin@admin.com | Admin123 |
+
+> ⚠️ **Note:** These are demo credentials for testing purposes only.
+
 ## 📁 Project Structure
 
 ```
