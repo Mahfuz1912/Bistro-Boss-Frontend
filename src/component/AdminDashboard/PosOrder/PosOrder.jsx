@@ -159,7 +159,7 @@ const PosOrder = () => {
     }
     if (cashReceived !== "" && parseFloat(cashReceived) < grandTotal) {
       toast.warn(
-        `Cash received must be at least $${grandTotal.toFixed(2)}.`,
+        `Cash received must be at least ৳${grandTotal.toFixed(2)}.`,
       );
       return;
     }
@@ -185,8 +185,8 @@ const PosOrder = () => {
         const result = await Swal.fire({
           icon: "success",
           title: "Cash Order Created!",
-          html: `<p class="text-sm">Receipt ID: <strong>${res.data.transactionId}</strong></p>
-                 <p class="text-sm mt-1">Total: <strong>$${grandTotal.toFixed(2)}</strong> · Change: <strong>$${changeReturn.toFixed(2)}</strong></p>`,
+          html: `<p class="text-sm">Receipt ID: <strong>৳{res.data.transactionId}</strong></p>
+                 <p class="text-sm mt-1">Total: <strong>৳${grandTotal.toFixed(2)}</strong> · Change: <strong>৳${changeReturn.toFixed(2)}</strong></p>`,
           showCancelButton: true,
           confirmButtonColor: "#D1A054",
           cancelButtonColor: "#6b7280",
@@ -218,7 +218,7 @@ const PosOrder = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Counter Order (POS) | Admin - Bistro Boss</title>
+        <title>Counter Order (POS) | Admin - Nawab's Bistro</title>
       </Helmet>
 
       <SectionIntro
@@ -309,7 +309,7 @@ const PosOrder = () => {
                           {item.category}
                         </span>
                         <span className="font-bold text-sm text-[#BB8506]">
-                          ${parseFloat(item.price || 0).toFixed(2)}
+                          ৳{parseFloat(item.price || 0).toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -418,7 +418,7 @@ const PosOrder = () => {
                         {item.name}
                       </p>
                       <p className="text-[11px] text-gray-500">
-                        ${item.price.toFixed(2)} each
+                        ৳{item.price.toFixed(2)} each
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -449,7 +449,7 @@ const PosOrder = () => {
                       </button>
                     </div>
                     <span className="font-semibold text-[#BB8506] text-xs w-14 text-right">
-                      ${(item.price * item.quantity).toFixed(2)}
+                      ৳{(item.price * item.quantity).toFixed(2)}
                     </span>
                   </div>
                 ))}
@@ -482,17 +482,17 @@ const PosOrder = () => {
           <div className="bg-amber-50/70 border border-amber-200 rounded-lg p-3 space-y-1.5 text-sm">
             <div className="flex justify-between text-gray-600">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>৳{subtotal.toFixed(2)}</span>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-emerald-600">
                 <span>Discount</span>
-                <span>-${discount.toFixed(2)}</span>
+                <span>-৳{discount.toFixed(2)}</span>
               </div>
             )}
             <div className="flex justify-between font-bold text-base border-t border-amber-200 pt-1.5 text-[#BB8506]">
               <span>Grand Total</span>
-              <span>${grandTotal.toFixed(2)}</span>
+              <span>৳{grandTotal.toFixed(2)}</span>
             </div>
           </div>
 
@@ -500,7 +500,7 @@ const PosOrder = () => {
           <div className="grid grid-cols-2 gap-3 items-center">
             <div>
               <label className="text-xs font-semibold text-gray-600 block mb-1">
-                Cash Received ($)
+                Cash Received (৳)
               </label>
               <input
                 type="number"
@@ -517,7 +517,7 @@ const PosOrder = () => {
                 Change Return
               </p>
               <p className="text-lg font-bold text-emerald-700">
-                ${changeReturn.toFixed(2)}
+                ৳{changeReturn.toFixed(2)}
               </p>
             </div>
           </div>
@@ -530,7 +530,7 @@ const PosOrder = () => {
             <FaMoneyBillWave />
             {submitting
               ? "Creating Order..."
-              : `Confirm Cash Order ($${grandTotal.toFixed(2)})`}
+              : `Confirm Cash Order (৳${grandTotal.toFixed(2)})`}
           </button>
         </form>
       </div>

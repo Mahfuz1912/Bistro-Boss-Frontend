@@ -51,14 +51,14 @@ const SuperAdminHome = () => {
     {
       id: 1,
       icon: <GiWallet />,
-      value: `$${parseFloat(summary.totalRevenue || 0).toFixed(2)}`,
+      value: `৳${parseFloat(summary.totalRevenue || 0).toFixed(2)}`,
       label: "Total Revenue",
       gradient: "from-indigo-600 to-purple-500",
     },
     {
       id: 2,
       icon: <FaPercentage />,
-      value: `$${parseFloat(summary.totalCommission || 0).toFixed(2)}`,
+      value: `৳${parseFloat(summary.totalCommission || 0).toFixed(2)}`,
       label: "Platform Commission",
       gradient: "from-amber-500 to-yellow-400",
     },
@@ -94,7 +94,7 @@ const SuperAdminHome = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Platform Analytics | Main Admin - Bistro Boss</title>
+        <title>Platform Analytics | Main Admin - Nawab's Bistro</title>
       </Helmet>
 
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
@@ -148,7 +148,7 @@ const SuperAdminHome = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="name" />
                 <YAxis />
-                <Tooltip formatter={(val) => [`$${val}`, ""]} />
+                <Tooltip formatter={(val) => [`৳${val}`, ""]} />
                 <Legend />
                 <Bar dataKey="Revenue" fill="#6366F1" radius={[6, 6, 0, 0]} />
                 <Bar
@@ -198,16 +198,16 @@ const SuperAdminHome = () => {
                   {branch.ordersCount}
                 </td>
                 <td className="text-right font-semibold text-indigo-600">
-                  ${parseFloat(branch.grossRevenue || 0).toFixed(2)}
+                  ৳{parseFloat(branch.grossRevenue || 0).toFixed(2)}
                 </td>
                 <td className="text-right font-semibold text-[#BB8506]">
-                  ${parseFloat(branch.platformCommission || 0).toFixed(2)}{" "}
+                  ৳{parseFloat(branch.platformCommission || 0).toFixed(2)}{" "}
                   <span className="text-[11px] text-gray-400">
                     ({branch.commissionRate}%)
                   </span>
                 </td>
                 <td className="text-right font-semibold text-emerald-600">
-                  ${parseFloat(branch.netPayout || 0).toFixed(2)}
+                  ৳{parseFloat(branch.netPayout || 0).toFixed(2)}
                 </td>
                 <td className="text-center">
                   <span

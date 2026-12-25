@@ -107,7 +107,7 @@ const ManageBookings = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Manage Bookings | Admin - Bistro Boss</title>
+        <title>Manage Bookings | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Manage All Bookings" subtitle="At a Glance" />
 

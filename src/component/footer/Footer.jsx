@@ -25,7 +25,7 @@ const Footer = () => {
         <div className="space-y-4">
           <Link to="/" className="inline-block leading-none">
             <span className="font-extrabold text-2xl font-main text-white tracking-wide block">
-              Bistro Boss
+              Nawab's Bistro
             </span>
             <span className="text-[11px] tracking-[0.38em] font-semibold font-main text-[#D1A054] block mt-1">
               RESTAURANT
@@ -121,10 +121,10 @@ const Footer = () => {
             <li className="flex items-center gap-3">
               <FiMail className="text-[#D1A054] shrink-0" size={16} />
               <a
-                href="mailto:hello@bistroboss.com"
+                href="mailto:hello@nawabsbistro.com"
                 className="hover:text-[#D1A054] transition-colors"
               >
-                hello@bistroboss.com
+                hello@nawabsbistro.com
               </a>
             </li>
             <li className="flex items-center gap-3">
@@ -173,7 +173,7 @@ const Footer = () => {
           <p>
             Copyright © {new Date().getFullYear()} – All rights reserved by{" "}
             <span className="text-[#D1A054] font-semibold">
-              Bistro Boss Restaurant
+              Nawab's Bistro
             </span>
           </p>
           <button

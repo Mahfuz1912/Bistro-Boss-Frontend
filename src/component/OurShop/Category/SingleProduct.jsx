@@ -136,7 +136,7 @@ const SingleProduct = ({ item }) => {
             onClick={() => setModalOpen(true)}
           />
           <span className="absolute rounded-md font-semibold bg-black/85 text-white px-3 py-1.5 top-3 right-3 text-sm">
-            ${parseFloat(price || 0).toFixed(2)}
+            ৳{parseFloat(price || 0).toFixed(2)}
           </span>
           {isSoldOut && (
             <div className="absolute inset-0 bg-black/55 flex items-center justify-center pointer-events-none">

@@ -117,7 +117,7 @@ const ManageOrders = () => {
   return (
     <div>
       <Helmet>
-        <title>Manage Orders | Admin - Bistro Boss</title>
+        <title>Manage Orders | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Manage Active Orders" subtitle="Recent & Preparing" />
 
@@ -201,7 +201,7 @@ const ManageOrders = () => {
                       </p>
                     </td>
                     <td className="font-semibold text-[#BB8506]">
-                      ${parseFloat(order.price || 0).toFixed(2)}
+                      ৳{parseFloat(order.price || 0).toFixed(2)}
                     </td>
                     <td className="text-sm">
                       {new Date(order.date).toLocaleDateString("en-US", {

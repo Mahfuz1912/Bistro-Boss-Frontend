@@ -57,7 +57,7 @@ const UserHome = () => {
   return (
     <div className="my-6 sm:my-10 mx-2 sm:mx-5 font-main">
       <Helmet>
-        <title>User Home | Bistro Boss</title>
+        <title>User Home | Nawab's Bistro</title>
       </Helmet>
 
       <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 text-gray-800">
@@ -123,7 +123,7 @@ const UserHome = () => {
           <div className="flex justify-between text-gray-700 font-medium">
             <span>Total Paid:</span>
             <span className="font-bold text-[#BB8506]">
-              ${parseFloat(statsData?.totalSpent || 0).toFixed(2)}
+              ৳{parseFloat(statsData?.totalSpent || 0).toFixed(2)}
             </span>
           </div>
         </div>

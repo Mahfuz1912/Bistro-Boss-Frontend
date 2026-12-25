@@ -66,7 +66,7 @@ const TotalOrderTable = () => {
       sum + parseFloat(item.price || 0) * (parseInt(item.quantity, 10) || 1),
     0,
   );
-  const deliveryFee = subtotal === 0 ? 0 : subtotal >= 50 ? 0 : 3.99;
+  const deliveryFee = subtotal === 0 ? 0 : subtotal >= 1000 ? 0 : 60;
 
   if (isLoading) {
     return <Loading fullScreen={false} text="Loading your cart..." />;
@@ -75,7 +75,7 @@ const TotalOrderTable = () => {
   return (
     <div className="w-full max-w-5xl mx-auto mt-8 bg-white p-4 sm:p-6 rounded-xl shadow">
       <Helmet>
-        <title>Cart | User - Bistro Boss</title>
+        <title>Cart | User - Nawab's Bistro</title>
       </Helmet>
 
       <div className="font-main flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
@@ -84,13 +84,13 @@ const TotalOrderTable = () => {
         </h2>
         <div className="text-center sm:text-right font-inter">
           <p className="text-xl sm:text-2xl font-bold text-[#BB8506] font-main">
-            Subtotal: ${subtotal.toFixed(2)}
+            Subtotal: ৳{subtotal.toFixed(2)}
           </p>
           {subtotal > 0 && (
             <p className="text-xs text-gray-500">
               {deliveryFee === 0
                 ? "Free delivery unlocked!"
-                : `Delivery: $${deliveryFee.toFixed(2)} (Free over $50)`}
+                : `Delivery: ৳${deliveryFee.toFixed(2)} (Free over ৳1,000)`}
             </p>
           )}
         </div>
@@ -154,7 +154,7 @@ const TotalOrderTable = () => {
                     <td className="font-medium">
                       <p>{item.name}</p>
                       <p className="text-xs text-gray-500">
-                        ${parseFloat(item.price || 0).toFixed(2)} each
+                        ৳{parseFloat(item.price || 0).toFixed(2)} each
                       </p>
                     </td>
                     <td>
@@ -183,7 +183,7 @@ const TotalOrderTable = () => {
                       </div>
                     </td>
                     <td className="font-semibold text-[#BB8506]">
-                      ${lineTotal.toFixed(2)}
+                      ৳{lineTotal.toFixed(2)}
                     </td>
                     <td>
                       <button

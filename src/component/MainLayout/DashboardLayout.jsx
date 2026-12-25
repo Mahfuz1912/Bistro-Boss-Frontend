@@ -14,7 +14,7 @@ const DashboardLayout = () => {
       {/* Mobile Header */}
       <div className="lg:hidden flex items-center justify-between bg-[#D1A054] text-white px-4 py-3 shadow-md sticky top-0 z-40">
         <span className="font-main font-bold text-xl tracking-wide">
-          Bistro Boss
+          Nawab's Bistro
         </span>
         <div className="flex items-center gap-1">
           <NotificationBell iconClassName="text-white" />

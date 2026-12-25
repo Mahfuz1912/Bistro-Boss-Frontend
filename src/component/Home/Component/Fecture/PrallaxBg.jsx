@@ -27,7 +27,7 @@ const PrallaxBg = () => {
               <img
                 className="w-full rounded-sm shadow-2xl object-cover max-h-[360px]"
                 src={featuredImg}
-                alt="Featured dish at Bistro Boss Restaurant"
+                alt="Featured dish at Nawab's Bistro"
                 loading="lazy"
               />
             </div>

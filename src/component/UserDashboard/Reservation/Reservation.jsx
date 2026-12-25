@@ -59,7 +59,7 @@ const Reservation = () => {
   return (
     <div>
       <Helmet>
-        <title>Reservation | User - Bistro Boss</title>
+        <title>Reservation | User - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Book A Table" subtitle="Reservation" />
 

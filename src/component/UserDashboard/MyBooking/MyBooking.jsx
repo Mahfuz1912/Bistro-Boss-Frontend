@@ -83,7 +83,7 @@ const MyBooking = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>My Bookings | User - Bistro Boss</title>
+        <title>My Bookings | User - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="My Bookings" subtitle="Excellent Ambience" />
 

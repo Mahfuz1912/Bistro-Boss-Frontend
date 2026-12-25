@@ -12,7 +12,7 @@ const MyWishlist = () => {
   return (
     <div>
       <Helmet>
-        <title>My Wishlist | User - Bistro Boss</title>
+        <title>My Wishlist | User - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="My Favorites" subtitle="Saved Dishes" />
 

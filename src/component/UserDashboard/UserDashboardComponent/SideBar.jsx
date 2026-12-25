@@ -66,7 +66,7 @@ const SideBar = ({ onNavigate }) => {
   return (
     <div className="font-main">
       <div className="text-center mb-8 font-bold text-gray-900">
-        <p className="text-2xl tracking-wide uppercase">Bistro Boss</p>
+        <p className="text-2xl tracking-wide uppercase">Nawab's Bistro</p>
         <p className="text-sm tracking-[0.3em] uppercase opacity-80">
           Restaurant
         </p>

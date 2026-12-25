@@ -10,7 +10,7 @@ const Contact = () => {
   return (
     <div>
       <Helmet>
-        <title>Contact | Bistro Boss Restaurant</title>
+        <title>Contact | Nawab's Bistro</title>
       </Helmet>
       <SharedBanner
         title="Contact Us"
@@ -26,7 +26,7 @@ const Contact = () => {
           <SectionIntro title="Find Us on Map" subtitle="Directions" />
           <div className="rounded-xl overflow-hidden shadow-lg border border-gray-200 mt-8">
             <iframe
-              title="Bistro Boss Restaurant Location"
+              title="Nawab's Bistro Location"
               src="https://www.google.com/maps?q=Dhaka,Bangladesh&output=embed"
               width="100%"
               height="380"

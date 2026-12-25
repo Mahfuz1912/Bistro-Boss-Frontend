@@ -12,7 +12,7 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-white max-w-7xl mx-auto">
       <Helmet>
-        <title>Home | Bistro Boss Restaurant</title>
+        <title>Home | Nawab's Bistro</title>
       </Helmet>
 
 

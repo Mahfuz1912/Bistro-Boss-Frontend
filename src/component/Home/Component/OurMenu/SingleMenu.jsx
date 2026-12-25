@@ -13,7 +13,7 @@ const SingleMenu = ({ item }) => {
             {item?.name}
           </h3>
           <p className="font-inter font-semibold text-[#BB8506] text-base sm:text-xl shrink-0">
-            ${parseFloat(item?.price || 0).toFixed(2)}
+            ৳{parseFloat(item?.price || 0).toFixed(2)}
           </p>
         </div>
         <p className="font-inter text-sm sm:text-base text-[#737373] leading-relaxed">

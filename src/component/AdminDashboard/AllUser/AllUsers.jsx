@@ -142,7 +142,7 @@ const AllUsers = () => {
   return (
     <div>
       <Helmet>
-        <title>All Users | Super Admin - Bistro Boss</title>
+        <title>All Users | Super Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Manage All Users" subtitle="Assign Branch Admins" />
 

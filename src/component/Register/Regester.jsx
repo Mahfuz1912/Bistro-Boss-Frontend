@@ -115,7 +115,7 @@ const Register = () => {
       style={{ backgroundImage: `url(${imgBG})` }}
     >
       <Helmet>
-        <title>Register | Bistro Boss Restaurant</title>
+        <title>Register | Nawab's Bistro</title>
       </Helmet>
       <div className="min-h-screen flex items-center p-6">
         <div

@@ -30,7 +30,7 @@ const PaymentHistory = () => {
   return (
     <div>
       <Helmet>
-        <title>Payment History | User - Bistro Boss</title>
+        <title>Payment History | User - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro
         title="Payment History"
@@ -73,7 +73,7 @@ const PaymentHistory = () => {
                 <tr key={payment._id}>
                   <th>{index + 1}</th>
                   <td className="font-mono text-xs">{payment.transactionId || "—"}</td>
-                  <td>${parseFloat(payment.price || 0).toFixed(2)}</td>
+                  <td>৳{parseFloat(payment.price || 0).toFixed(2)}</td>
                   <td>
                     {new Date(payment.date).toLocaleDateString("en-US", {
                       year: "numeric",

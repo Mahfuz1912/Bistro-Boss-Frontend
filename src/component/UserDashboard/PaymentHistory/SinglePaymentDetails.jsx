@@ -36,7 +36,7 @@ const SinglePaymentDetails = () => {
   return (
     <div className="max-w-3xl mx-auto">
       <Helmet>
-        <title>Invoice &amp; Order Status | Bistro Boss</title>
+        <title>Invoice &amp; Order Status | Nawab's Bistro</title>
       </Helmet>
 
       <div className="print:hidden">
@@ -63,7 +63,7 @@ const SinglePaymentDetails = () => {
           <div className="flex justify-between items-start border-b pb-4 gap-4 flex-wrap">
             <div>
               <h2 className="text-2xl font-bold font-main text-gray-900">
-                Bistro Boss Restaurant
+                Nawab's Bistro
               </h2>
               <p className="text-xs text-gray-500">
                 123 Bistro Avenue, Downtown, Dhaka 1205 · +88 01923-456789
@@ -181,7 +181,7 @@ const SinglePaymentDetails = () => {
                       <td className="font-medium">{item.name}</td>
                       <td className="text-center">{item.quantity || 1}</td>
                       <td className="text-right">
-                        ${parseFloat(item.price || 0).toFixed(2)}
+                        ৳{parseFloat(item.price || 0).toFixed(2)}
                       </td>
                       <td className="text-right">
                         $
@@ -202,7 +202,7 @@ const SinglePaymentDetails = () => {
             {payment.subtotal != null && (
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span>${parseFloat(payment.subtotal).toFixed(2)}</span>
+                <span>৳{parseFloat(payment.subtotal).toFixed(2)}</span>
               </div>
             )}
             {payment.discount > 0 && (
@@ -210,7 +210,7 @@ const SinglePaymentDetails = () => {
                 <span>
                   Discount {payment.couponCode ? `(${payment.couponCode})` : ""}
                 </span>
-                <span>-${parseFloat(payment.discount).toFixed(2)}</span>
+                <span>-৳{parseFloat(payment.discount).toFixed(2)}</span>
               </div>
             )}
             {payment.deliveryFee != null && (
@@ -219,14 +219,14 @@ const SinglePaymentDetails = () => {
                 <span>
                   {payment.deliveryFee === 0
                     ? "Free"
-                    : `$${parseFloat(payment.deliveryFee).toFixed(2)}`}
+                    : `৳${parseFloat(payment.deliveryFee).toFixed(2)}`}
                 </span>
               </div>
             )}
             <div className="flex justify-between pt-2 text-lg font-bold">
               <span className="text-gray-800">Total Paid</span>
               <span className="text-[#BB8506]">
-                ${parseFloat(payment.price || 0).toFixed(2)}
+                ৳{parseFloat(payment.price || 0).toFixed(2)}
               </span>
             </div>
             {payment.paymentMethod === "cash" && (
@@ -234,13 +234,13 @@ const SinglePaymentDetails = () => {
                 <div className="flex justify-between">
                   <span>Cash Received</span>
                   <span>
-                    ${parseFloat(payment.cashReceived || payment.price || 0).toFixed(2)}
+                    ৳{parseFloat(payment.cashReceived || payment.price || 0).toFixed(2)}
                   </span>
                 </div>
                 <div className="flex justify-between text-emerald-700 font-semibold">
                   <span>Change Returned</span>
                   <span>
-                    ${parseFloat(payment.changeAmount || 0).toFixed(2)}
+                    ৳{parseFloat(payment.changeAmount || 0).toFixed(2)}
                   </span>
                 </div>
               </div>

@@ -111,7 +111,7 @@ const ManageCoupons = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Manage Coupons | Admin - Bistro Boss</title>
+        <title>Manage Coupons | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Manage Coupons" subtitle="Promo Codes & Discounts" />
 
@@ -152,7 +152,7 @@ const ManageCoupons = () => {
               className="select select-bordered select-sm w-full"
             >
               <option value="percent">Percentage (%)</option>
-              <option value="fixed">Fixed ($)</option>
+              <option value="fixed">Fixed (৳)</option>
             </select>
           </div>
           <div>
@@ -229,7 +229,7 @@ const ManageCoupons = () => {
                     <td>
                       {coupon.type === "percent"
                         ? `${coupon.value}% off`
-                        : `$${parseFloat(coupon.value).toFixed(2)} off`}
+                        : `৳${parseFloat(coupon.value).toFixed(2)} off`}
                     </td>
                     <td className="text-sm">
                       {coupon.expiresAt

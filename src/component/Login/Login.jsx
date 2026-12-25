@@ -151,7 +151,7 @@ const Login = () => {
     >
       {" "}
       <Helmet>
-        <title>Login | Bistro Boss Restaurant</title>
+        <title>Login | Nawab's Bistro</title>
       </Helmet>
       <div className="min-h-screen flex items-center p-6">
         <div

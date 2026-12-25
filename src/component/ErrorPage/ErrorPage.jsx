@@ -8,7 +8,7 @@ const ErrorPage = () => {
   return (
     <div className="min-h-screen bg-[#151515] flex items-center justify-center p-6">
       <Helmet>
-        <title>Page Not Found | Bistro Boss Restaurant</title>
+        <title>Page Not Found | Nawab's Bistro</title>
       </Helmet>
       <div className="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-[#D1A054]/30">
         <div className="p-8 sm:p-12 text-center font-inter">

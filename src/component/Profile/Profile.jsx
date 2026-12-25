@@ -36,7 +36,7 @@ const Profile = () => {
     <div className="min-h-screen bg-linear-to-br from-amber-50 via-white to-orange-50 pt-25  px-4">
       <Helmet>
         <title>
-          {user?.displayName || "User"}'s Profile | Bistro Boss Restaurant
+          {user?.displayName || "User"}'s Profile | Nawab's Bistro
         </title>
       </Helmet>
 

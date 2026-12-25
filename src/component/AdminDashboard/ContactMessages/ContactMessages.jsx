@@ -54,7 +54,7 @@ const ContactMessages = () => {
   return (
     <div>
       <Helmet>
-        <title>Contact Messages | Admin - Bistro Boss</title>
+        <title>Contact Messages | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Contact Messages" subtitle="Customer Inbox" />
 

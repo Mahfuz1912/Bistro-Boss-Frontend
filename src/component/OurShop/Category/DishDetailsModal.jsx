@@ -66,7 +66,7 @@ const DishDetailsModal = ({
               {item.name}
             </h2>
             <p className="text-2xl font-bold text-[#BB8506] mb-4">
-              ${parseFloat(item.price || 0).toFixed(2)}
+              ৳{parseFloat(item.price || 0).toFixed(2)}
             </p>
             <p className="text-gray-600 text-sm leading-relaxed">
               {item.recipe}
@@ -113,7 +113,7 @@ const DishDetailsModal = ({
                 <FiShoppingCart />
                 {isSoldOut || item.available === false
                   ? "Sold Out"
-                  : `Add $${(parseFloat(item.price || 0) * quantity).toFixed(2)}`}
+                  : `Add ৳${(parseFloat(item.price || 0) * quantity).toFixed(2)}`}
               </button>
               <button
                 type="button"

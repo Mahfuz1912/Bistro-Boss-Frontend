@@ -117,7 +117,7 @@ const AddItems = () => {
 
                 <div>
                   <label className="block mb-2 font-medium text-gray-700">
-                    Price ($) *
+                    Price (৳) *
                   </label>
                   <input
                     type="number"

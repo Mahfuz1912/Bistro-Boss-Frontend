@@ -68,7 +68,7 @@ const ReadyOrders = () => {
   return (
     <div>
       <Helmet>
-        <title>Ready Orders | Admin - Bistro Boss</title>
+        <title>Ready Orders | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Ready Orders" subtitle="Ready for Pickup / Delivery" />
 
@@ -157,7 +157,7 @@ const ReadyOrders = () => {
                     </p>
                   </td>
                   <td className="font-semibold text-[#BB8506]">
-                    ${parseFloat(order.price || 0).toFixed(2)}
+                    ৳{parseFloat(order.price || 0).toFixed(2)}
                   </td>
                   <td className="text-sm">
                     {new Date(order.date).toLocaleDateString("en-US", {

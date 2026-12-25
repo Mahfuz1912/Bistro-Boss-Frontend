@@ -108,7 +108,7 @@ const ManageBranches = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Manage Branches | Main Admin - Bistro Boss</title>
+        <title>Manage Branches | Main Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro
         title="Manage Branches"
@@ -126,7 +126,7 @@ const ManageBranches = () => {
         >
           <input
             type="text"
-            placeholder="Branch Name (e.g. Bistro Boss Gulshan) *"
+            placeholder="Branch Name (e.g. Nawab's Bistro Gulshan) *"
             value={formData.name}
             onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
             className="input input-bordered input-sm w-full"

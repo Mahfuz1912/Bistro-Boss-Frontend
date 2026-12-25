@@ -87,7 +87,7 @@ const ManageItems = () => {
   return (
     <div>
       <Helmet>
-        <title>Manage Items | Admin - Bistro Boss</title>
+        <title>Manage Items | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Manage All Items" subtitle="Hurry Up!!" />
 
@@ -130,7 +130,7 @@ const ManageItems = () => {
                       </div>
                     </td>
                     <td className="font-medium">{item.name}</td>
-                    <td>${parseFloat(item.price || 0).toFixed(2)}</td>
+                    <td>৳{parseFloat(item.price || 0).toFixed(2)}</td>
                     <td>
                       <button
                         type="button"

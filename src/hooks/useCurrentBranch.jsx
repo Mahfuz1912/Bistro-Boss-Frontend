@@ -26,7 +26,7 @@ const detectBranchSlug = () => {
     return segments[0].trim().toLowerCase();
   }
 
-  // 3. Check custom subdomain (e.g. gulshan.bistroboss.com)
+  // 3. Check custom subdomain (e.g. gulshan.nawabsbistro.com)
   const host = window.location.hostname.toLowerCase();
   const parts = host.split(".");
   if (host.endsWith(".localhost") && parts.length >= 2) {

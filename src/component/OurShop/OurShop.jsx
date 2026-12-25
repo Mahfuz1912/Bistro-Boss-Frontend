@@ -8,7 +8,7 @@ const OurShop = () => {
   return (
     <div>
       <Helmet>
-        <title>Shop | Bistro Boss Restaurant</title>
+        <title>Shop | Nawab's Bistro</title>
       </Helmet>
       <SharedBanner
         title="Our Shop"

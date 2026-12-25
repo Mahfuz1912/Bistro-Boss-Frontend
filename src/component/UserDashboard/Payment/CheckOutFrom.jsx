@@ -161,7 +161,7 @@ const CheckOutFrom = () => {
             {/* Promo code input */}
             <div className="bg-amber-50/70 p-3 rounded-lg border border-amber-100">
               <label className="text-xs font-semibold text-gray-600 block mb-1.5">
-                Promo Code (try BISTRO10, WELCOME20, SAVE5)
+                Promo Code (try BISTRO10, WELCOME20, SAVE100)
               </label>
               <div className="flex gap-2">
                 <input
@@ -204,12 +204,12 @@ const CheckOutFrom = () => {
             <div className="text-sm space-y-1.5 border rounded-lg p-3 bg-gray-50">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
-                <span>${billingSummary.subtotal.toFixed(2)}</span>
+                <span>৳{billingSummary.subtotal.toFixed(2)}</span>
               </div>
               {billingSummary.discount > 0 && (
                 <div className="flex justify-between text-emerald-600 font-medium">
                   <span>Discount</span>
-                  <span>-${billingSummary.discount.toFixed(2)}</span>
+                  <span>-৳{billingSummary.discount.toFixed(2)}</span>
                 </div>
               )}
               <div className="flex justify-between text-gray-600">
@@ -217,12 +217,12 @@ const CheckOutFrom = () => {
                 <span>
                   {billingSummary.deliveryFee === 0
                     ? "Free"
-                    : `$${billingSummary.deliveryFee.toFixed(2)}`}
+                    : `৳${billingSummary.deliveryFee.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between font-bold text-base border-t pt-2 text-[#BB8506]">
                 <span>Total Due</span>
-                <span>${billingSummary.totalPrice.toFixed(2)}</span>
+                <span>৳{billingSummary.totalPrice.toFixed(2)}</span>
               </div>
             </div>
 
@@ -256,7 +256,7 @@ const CheckOutFrom = () => {
             >
               {processing
                 ? "Processing..."
-                : `Pay $${billingSummary.totalPrice.toFixed(2)}`}
+                : `Pay ৳${billingSummary.totalPrice.toFixed(2)}`}
             </button>
           </form>
         )}

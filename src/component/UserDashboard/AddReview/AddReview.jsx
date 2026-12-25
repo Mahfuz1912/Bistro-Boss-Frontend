@@ -48,7 +48,7 @@ const AddReview = () => {
   return (
     <div>
       <Helmet>
-        <title>Add Review | User - Bistro Boss</title>
+        <title>Add Review | User - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro title="Give A Review" subtitle="Sharing is Caring" />
 

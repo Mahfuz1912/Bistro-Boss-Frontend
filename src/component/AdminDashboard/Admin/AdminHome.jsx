@@ -57,7 +57,7 @@ const AdminHome = () => {
     {
       id: 1,
       icon: <GiWallet />,
-      value: `$${parseFloat(statsData?.revenue || 0).toFixed(2)}`,
+      value: `৳${parseFloat(statsData?.revenue || 0).toFixed(2)}`,
       label: "Revenue",
       gradient: "from-purple-600 to-pink-400",
     },
@@ -87,13 +87,13 @@ const AdminHome = () => {
   return (
     <div className="my-6 sm:my-10 mx-2 sm:mx-5 font-main">
       <Helmet>
-        <title>Admin Home | Bistro Boss</title>
+        <title>Admin Home | Nawab's Bistro</title>
       </Helmet>
 
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800">
-            {myBranch?.name || "Bistro Boss Restaurant"}
+            {myBranch?.name || "Nawab's Bistro"}
           </h1>
           <p className="text-sm text-gray-500 font-inter mt-1">
             {myBranch?.location ? `${myBranch.location} · ` : ""}
@@ -149,7 +149,7 @@ const AdminHome = () => {
             Cash Revenue (POS)
           </span>
           <span className="text-xl font-bold text-emerald-600">
-            ${parseFloat(statsData?.cashRevenue || 0).toFixed(2)}
+            ৳{parseFloat(statsData?.cashRevenue || 0).toFixed(2)}
           </span>
         </div>
         <div className="bg-white rounded-xl shadow p-4 border-l-4 border-indigo-500 flex justify-between items-center">
@@ -157,7 +157,7 @@ const AdminHome = () => {
             Card Revenue (Stripe)
           </span>
           <span className="text-xl font-bold text-indigo-600">
-            ${parseFloat(statsData?.cardRevenue || 0).toFixed(2)}
+            ৳{parseFloat(statsData?.cardRevenue || 0).toFixed(2)}
           </span>
         </div>
       </div>
@@ -179,7 +179,7 @@ const AdminHome = () => {
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis dataKey="month" />
                   <YAxis />
-                  <Tooltip formatter={(val) => [`$${val}`, "Revenue"]} />
+                  <Tooltip formatter={(val) => [`৳${val}`, "Revenue"]} />
                   <Area
                     type="monotone"
                     dataKey="revenue"
@@ -219,7 +219,7 @@ const AdminHome = () => {
                       <td className="font-medium">{item.name}</td>
                       <td className="text-center">{item.quantity}</td>
                       <td className="text-right text-[#BB8506] font-semibold">
-                        ${parseFloat(item.revenue || 0).toFixed(2)}
+                        ৳{parseFloat(item.revenue || 0).toFixed(2)}
                       </td>
                     </tr>
                   ))}

@@ -265,7 +265,7 @@ const BranchSettings = () => {
   return (
     <div className="font-inter">
       <Helmet>
-        <title>Branch Info | Admin - Bistro Boss</title>
+        <title>Branch Info | Admin - Nawab's Bistro</title>
       </Helmet>
       <SectionIntro
         title="Branch Info"

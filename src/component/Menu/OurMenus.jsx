@@ -48,7 +48,7 @@ const OurMenus = () => {
   return (
     <div>
       <Helmet>
-        <title>Menu | Bistro Boss Restaurant</title>
+        <title>Menu | Nawab's Bistro</title>
       </Helmet>
 
       <SharedBanner

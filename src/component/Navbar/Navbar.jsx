@@ -155,7 +155,7 @@ const Navbar = () => {
             {/* Logo */}
             <Link to="/" className="leading-none">
               <span className="font-extrabold text-xl sm:text-2xl lg:text-3xl font-main drop-shadow-lg block">
-                Bistro Boss
+                Nawab's Bistro
               </span>
               <span className="text-[10px] sm:text-xs tracking-[0.35em] font-semibold font-main block mt-0.5 text-yellow-400/90">
                 RESTAURANT

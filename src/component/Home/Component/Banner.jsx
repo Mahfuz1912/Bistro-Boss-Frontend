@@ -9,12 +9,12 @@ import img5 from "../../../assets/assets/home/05.webp";
 import img6 from "../../../assets/assets/home/06.webp";
 
 const slides = [
-  { src: img1, alt: "Signature gourmet dish served fresh at Bistro Boss" },
+  { src: img1, alt: "Signature gourmet dish served fresh at Nawab's Bistro" },
   { src: img2, alt: "Wood-fired specialty entree plated by our chefs" },
-  { src: img3, alt: "Artisan dessert selection from the Bistro Boss kitchen" },
+  { src: img3, alt: "Artisan dessert selection from the Nawab's Bistro kitchen" },
   { src: img4, alt: "Fine dining appetizer spread with seasonal ingredients" },
   { src: img5, alt: "Chef's special pasta and herb-roasted platter" },
-  { src: img6, alt: "Handcrafted dishes prepared daily at Bistro Boss" },
+  { src: img6, alt: "Handcrafted dishes prepared daily at Nawab's Bistro" },
 ];
 
 const Banner = () => {
