@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { FiBell, FiCheckCircle } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -7,6 +7,7 @@ import useAuth from "../../hooks/useAuth";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL || "http://localhost:9000";
+const POLL_INTERVAL_MS = 10000; // 10-second polling fallback for serverless (Vercel)
 
 const formatRelativeTime = (dateStr) => {
   if (!dateStr) return "";
@@ -28,57 +29,110 @@ const NotificationBell = ({ iconClassName = "text-white" }) => {
 
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const seenIdsRef = useRef(new Set());
+  const initializedRef = useRef(false);
+
+  const invalidateLiveQueries = useCallback(() => {
+    queryClient.invalidateQueries({ queryKey: ["adminStats"] });
+    queryClient.invalidateQueries({ queryKey: ["userStats"] });
+    queryClient.invalidateQueries({ queryKey: ["adminOrders"] });
+    queryClient.invalidateQueries({ queryKey: ["paymentHistory"] });
+    queryClient.invalidateQueries({ queryKey: ["allBookings"] });
+    queryClient.invalidateQueries({ queryKey: ["myBookings"] });
+    queryClient.invalidateQueries({ queryKey: ["contactMessages"] });
+  }, [queryClient]);
+
+  const notifyNewItem = useCallback(
+    (notif) => {
+      if (!notif?._id || seenIdsRef.current.has(notif._id)) return;
+      seenIdsRef.current.add(notif._id);
+      toast.info(`${notif.title}: ${notif.message}`, {
+        toastId: notif._id,
+        autoClose: 4000,
+      });
+      invalidateLiveQueries();
+    },
+    [invalidateLiveQueries],
+  );
 
   useEffect(() => {
     const token = localStorage.getItem("access-token");
     if (loading || !user?.email || !token) return;
 
-    // Fetch initial notifications
-    axiosSecure
-      .get("/notifications")
-      .then((res) => {
-        setNotifications(res.data?.notifications || []);
-        setUnreadCount(res.data?.unreadCount || 0);
-      })
-      .catch((err) => {
-        console.error("Failed to fetch notifications:", err);
-      });
+    let cancelled = false;
+    initializedRef.current = false;
 
-    // Subscribe to real-time SSE stream
-    const eventSource = new EventSource(
-      `${SERVER_URL}/notifications/stream?token=${encodeURIComponent(token)}`,
-    );
-
-    eventSource.addEventListener("notification", (event) => {
+    const fetchNotifications = async () => {
       try {
-        const newNotif = JSON.parse(event.data);
-        setNotifications((prev) => [newNotif, ...prev].slice(0, 30));
-        setUnreadCount((prev) => prev + 1);
-        toast.info(`${newNotif.title}: ${newNotif.message}`, {
-          toastId: newNotif._id,
-          autoClose: 4000,
-        });
-        // Refresh relevant queries live
-        queryClient.invalidateQueries({ queryKey: ["adminStats"] });
-        queryClient.invalidateQueries({ queryKey: ["userStats"] });
-        queryClient.invalidateQueries({ queryKey: ["adminOrders"] });
-        queryClient.invalidateQueries({ queryKey: ["paymentHistory"] });
-        queryClient.invalidateQueries({ queryKey: ["allBookings"] });
-        queryClient.invalidateQueries({ queryKey: ["myBookings"] });
-        queryClient.invalidateQueries({ queryKey: ["contactMessages"] });
-      } catch (err) {
-        console.error("Invalid SSE notification payload:", err);
-      }
-    });
+        const res = await axiosSecure.get("/notifications");
+        if (cancelled) return;
+        const list = res.data?.notifications || [];
+        const unread = res.data?.unreadCount || 0;
 
-    eventSource.onerror = () => {
-      // Browser EventSource automatically retries on disconnect
+        if (!initializedRef.current) {
+          list.forEach((n) => {
+            if (n._id) seenIdsRef.current.add(n._id);
+          });
+          initializedRef.current = true;
+        } else {
+          list.forEach((n) => {
+            if (!n.read && n._id && !seenIdsRef.current.has(n._id)) {
+              notifyNewItem(n);
+            }
+          });
+        }
+
+        setNotifications(list);
+        setUnreadCount(unread);
+      } catch {
+        // Ignore transient network errors during background polling
+      }
     };
+
+    // Initial load + 10-second polling (works reliably on Vercel Serverless)
+    fetchNotifications();
+    const pollTimer = setInterval(fetchNotifications, POLL_INTERVAL_MS);
+
+    // Optional live SSE stream (instant push on persistent servers like local/Railway/Render)
+    let eventSource = null;
+    try {
+      eventSource = new EventSource(
+        `${SERVER_URL}/notifications/stream?token=${encodeURIComponent(token)}`,
+      );
+      eventSource.addEventListener("notification", (event) => {
+        try {
+          const newNotif = JSON.parse(event.data);
+          if (newNotif?._id && !seenIdsRef.current.has(newNotif._id)) {
+            setNotifications((prev) =>
+              [newNotif, ...prev.filter((n) => n._id !== newNotif._id)].slice(
+                0,
+                30,
+              ),
+            );
+            setUnreadCount((prev) => prev + 1);
+            notifyNewItem(newNotif);
+          }
+        } catch {
+          // Ignore malformed event payload
+        }
+      });
+      eventSource.onerror = () => {
+        // Close SSE gracefully if serverless rejects long-lived stream; polling continues
+        if (eventSource) {
+          eventSource.close();
+          eventSource = null;
+        }
+      };
+    } catch {
+      // Fallback to polling only
+    }
 
     return () => {
-      eventSource.close();
+      cancelled = true;
+      clearInterval(pollTimer);
+      if (eventSource) eventSource.close();
     };
-  }, [user?.email, loading, axiosSecure, queryClient]);
+  }, [user?.email, loading, axiosSecure, notifyNewItem]);
 
   if (!user) return null;
 
